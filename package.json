@@ -10,7 +10,7 @@
   "dependencies": {
     "@supabase/supabase-js": "2.110.7",
     "dompurify": "3.4.17",
-    "nodemailer": "10.0.12"
+    "nodemailer": "10.2.1"
   },
   "devDependencies": {
     "jsdom": "29.1.1"
