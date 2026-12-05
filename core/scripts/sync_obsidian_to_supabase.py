@@ -5,6 +5,8 @@ import argparse
 import json
 import os
 import re
+import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -205,6 +207,36 @@ def collect_rows(obsidian_root: Path) -> list[dict[str, Any]]:
     return rows
 
 
+# Network hardening: Supabase requests previously had no timeout, so a stalled
+# TLS connection could hang a CI run for ~45 minutes before failing. All calls
+# below are idempotent (upsert with merge-duplicates, keyed deletes, reads), so
+# retrying transient failures is safe.
+REQUEST_TIMEOUT_SECONDS = 60
+MAX_ATTEMPTS = 5
+RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
+
+
+def urlopen_with_retry(request: urllib.request.Request):
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            return urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT_SECONDS)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt == MAX_ATTEMPTS:
+                raise
+            reason = f"HTTP {exc.code}"
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as exc:
+            if attempt == MAX_ATTEMPTS:
+                raise
+            reason = f"{type(exc).__name__}: {exc}"
+        delay = 2 ** attempt
+        print(
+            f"WARN: Supabase {request.get_method()} attempt {attempt}/{MAX_ATTEMPTS} failed ({reason}); retrying in {delay}s",
+            file=sys.stderr,
+        )
+        time.sleep(delay)
+    raise RuntimeError("unreachable")
+
+
 def chunks(values: list[dict[str, Any]], size: int) -> list[list[dict[str, Any]]]:
     return [values[index : index + size] for index in range(0, len(values), size)]
 
@@ -221,7 +253,7 @@ def upsert_rows(supabase_url: str, service_role_key: str, rows: list[dict[str, A
         payload = json.dumps(batch, ensure_ascii=False).encode("utf-8")
         request = urllib.request.Request(endpoint, data=payload, method="POST", headers=headers)
         try:
-            with urllib.request.urlopen(request) as response:
+            with urlopen_with_retry(request) as response:
                 status = response.getcode()
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")
@@ -258,7 +290,7 @@ def fetch_existing_article_keys(supabase_url: str, service_role_key: str, page_s
         request_headers = headers | {"Range-Unit": "items", "Range": f"{start}-{end}"}
         request = urllib.request.Request(endpoint, method="GET", headers=request_headers)
         try:
-            with urllib.request.urlopen(request) as response:
+            with urlopen_with_retry(request) as response:
                 status = response.getcode()
                 body = response.read().decode("utf-8")
         except urllib.error.HTTPError as exc:
@@ -311,7 +343,7 @@ def delete_missing_articles(
             endpoint = f"{base_endpoint}?{query}"
             request = urllib.request.Request(endpoint, method="DELETE", headers=headers)
             try:
-                with urllib.request.urlopen(request) as response:
+                with urlopen_with_retry(request) as response:
                     status = response.getcode()
             except urllib.error.HTTPError as exc:
                 body = exc.read().decode("utf-8", errors="replace")
@@ -341,7 +373,7 @@ def prune_favorites_for_deleted_slugs(
         endpoint = f"{base_endpoint}?{query}"
         request = urllib.request.Request(endpoint, method="DELETE", headers=headers)
         try:
-            with urllib.request.urlopen(request) as response:
+            with urlopen_with_retry(request) as response:
                 status = response.getcode()
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")

@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # docs-site-ci runs `npm audit --omit=dev` on every content push, so a new
+  # advisory blocks deploys until a dependency is bumped. Weekly update PRs
+  # surface fixes before they become CI failures.
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
