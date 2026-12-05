@@ -16,7 +16,7 @@ test("vendored DOMPurify matches the audited npm version", () => {
   assert.deepEqual(files, [`dompurify-${expected}.min.js`]);
 
   const banner = fs.readFileSync(path.join(vendorDir, files[0]), "utf8").slice(0, 200);
-  assert.match(banner, new RegExp(`DOMPurify ${expected.replace(/\./g, "\\.")} `));
+  assert.ok(banner.includes(`DOMPurify ${expected} `), `vendored banner must declare DOMPurify ${expected}`);
 
   const layout = fs.readFileSync(path.join(root, "core/layouts/partials/custom/head-end.html"), "utf8");
   assert.ok(layout.includes(`js/vendor/dompurify-${expected}.min.js`), "head-end.html must load the vendored version");
