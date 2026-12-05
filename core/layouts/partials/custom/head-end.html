@@ -170,7 +170,7 @@
 <script id="oa-labels" type="application/json">{{ $labels | jsonify | safeHTML }}</script>
 <script id="oa-keyword-catalog" type="application/json">{{ site.Data.keywords | jsonify | safeHTML }}</script>
 
-{{- $supabaseScript := resources.Get "js/vendor/supabase-2.110.7.js" -}}
+{{- $supabaseScript := resources.Get "js/vendor/supabase-2.120.0.js" -}}
 {{- if hugo.IsProduction -}}
   {{- $supabaseScript = $supabaseScript | minify | fingerprint -}}
 {{- end -}}
