@@ -13,6 +13,6 @@
     "nodemailer": "10.6.7"
   },
   "devDependencies": {
-    "jsdom": "31.0.1"
+    "jsdom": "31.3.0"
   }
 }
