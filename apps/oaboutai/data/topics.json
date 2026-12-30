@@ -53,5 +53,16 @@
       "en": "AI systems interacting with the physical world, including robotics, embodied intelligence, and real-world safety.",
       "zh-tw": "與實體世界互動的 AI 系統，包含機器人、具身智能與實體安全。"
     }
+  },
+  {
+    "id": "ai-for-education",
+    "title": {
+      "en": "AI for Education",
+      "zh-tw": "AI 與教育"
+    },
+    "description": {
+      "en": "AI in K-12 and higher education, education policy, learning tools, and the safety and rights of children and young people.",
+      "zh-tw": "AI 在中小學與高等教育的應用、教育政策與學習工具，以及兒少安全與權益。"
+    }
   }
 ]

@@ -56,6 +56,7 @@ The validator requires the front matter `language` to match the path language.
 - `ai-safety`
 - `agentic-ai`
 - `physical-ai`
+- `ai-for-education`
 
 ## Keyword Catalog
 
@@ -65,7 +66,7 @@ The validator requires the front matter `language` to match the path language.
 - localized `label`
 - `aliases`
 
-The frontend also uses this catalog to canonicalize keyword filters.
+The frontend uses this catalog to canonicalize keyword filters. CI auto-resolve uses the same ids, aliases, and labels to canonicalize article keywords before falling back to `governance-framework`.
 
 ## Sync API
 

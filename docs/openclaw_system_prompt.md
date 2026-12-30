@@ -35,12 +35,13 @@
   - other readable files -> `other`
 - keyword IDs 只能來自 `apps/<app-id>/data/keywords.json`
 - topic IDs 只能來自 `apps/<app-id>/data/topics.json`
-- 目前允許的頂層 topic IDs（共 5 個）:
+- 目前允許的頂層 topic IDs（共 6 個）:
   - `ai-policy`
   - `ai-governance`
   - `ai-safety`
   - `agentic-ai`
   - `physical-ai`
+  - `ai-for-education`
 - `primary_topic` 不可重複出現在 `topics`
 - keyword IDs 不可當作 topic IDs 使用
 - 保持 EN + zh-tw 內容對應同一個 slug
