@@ -2013,21 +2013,33 @@
     `;
   }
 
-  function renderTermsCatalog(root, records, termType, labels) {
+  async function renderTermsCatalog(root, client, lang, termType, labels, keywordAliasMap) {
     const counts = new Map();
-    if (termType === "keywords") {
-      for (const record of records) {
-        const terms = Array.isArray(record.keywords) ? record.keywords : [];
+    const field = termType === "keywords" ? "keywords" : "source_type";
+    let lastSlug = null;
+    while (true) {
+      let query = client.from("articles")
+        .select(`slug,${field}`)
+        .eq("language", lang)
+        .order("slug")
+        .limit(1000);
+      if (lastSlug !== null) query = query.gt("slug", lastSlug);
+
+      const { data, error } = await query;
+      if (error) {
+        root.textContent = error.message;
+        return;
+      }
+      if (!data.length) break;
+      for (const row of data) {
+        const terms = termType === "keywords"
+          ? normalizeKeywords(row.keywords, keywordAliasMap)
+          : [String(row.source_type || "").trim()];
         for (const term of terms) {
-          counts.set(term, (counts.get(term) || 0) + 1);
+          if (term) counts.set(term, (counts.get(term) || 0) + 1);
         }
       }
-    } else if (termType === "types") {
-      for (const record of records) {
-        const term = String(record.source_type || "").trim();
-        if (!term) continue;
-        counts.set(term, (counts.get(term) || 0) + 1);
-      }
+      lastSlug = data[data.length - 1].slug;
     }
 
     const sorted = Array.from(counts.entries()).sort((a, b) => {
@@ -2912,7 +2924,7 @@
       const needsProtectedContent = access.isApproved && roots.some((root) => collectFilters(root).view !== "admin");
       const hasCatalogViews = roots.some((root) => {
         const view = collectFilters(root).view;
-        return view === "search" || view === "topics_catalog" || view === "terms_catalog" || view === "archive";
+        return view === "search" || view === "topics_catalog" || view === "archive";
       });
       const articlePromise = needsProtectedContent && hasCatalogViews
         ? fetchArticles(lang)
@@ -2983,7 +2995,7 @@
         }
 
         if (filters.view === "terms_catalog") {
-          renderTermsCatalog(root, articles, filters.termType, labels);
+          await renderTermsCatalog(root, client, lang, filters.termType, labels, keywordAliasMap);
           continue;
         }
 
