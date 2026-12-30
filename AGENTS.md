@@ -98,12 +98,13 @@ Compatibility note:
 Topics:
 - source of truth: `apps/<app-id>/data/topics.json`
 - max 10 top-level topics
-- current top-level topics (5):
+- current top-level topics (6):
   1. `ai-policy` -> `AI Policy` / `AI 政策`
   2. `ai-governance` -> `AI Governance` / `AI 治理`
   3. `ai-safety` -> `AI Safety` / `AI 安全`
   4. `agentic-ai` -> `Agentic AI` / `代理式 AI`
   5. `physical-ai` -> `Physical AI` / `物理 AI`
+  6. `ai-for-education` -> `AI for Education` / `AI 與教育`
 
 Keywords:
 - source of truth: `apps/<app-id>/data/keywords.json`
@@ -125,15 +126,21 @@ Keywords:
   - `transparency`
   - `export-controls`
   - `data-governance`
+  - `k12-education`
+  - `higher-education`
+  - `education-policy`
+  - `ai-education-tools`
+  - `child-safety`
+  - `ai-literacy`
 - additional descriptive hyphenated keywords are allowed when needed.
-- aliases in `keywords.json` must map to canonical keyword IDs.
+- aliases in `keywords.json` must map to canonical keyword IDs; CI auto-resolve applies them before the `governance-framework` fallback.
 - if no exact keyword exists:
   1. map to closest existing id
   2. append proposal to `apps/<app-id>/data/keyword_proposals.jsonl`
-- **Do NOT use topic IDs (`ai-safety`, `ai-governance`, `agentic-ai`, `ai-policy`, `physical-ai`) as keywords.**
+- **Do NOT use topic IDs (`ai-safety`, `ai-governance`, `agentic-ai`, `ai-policy`, `physical-ai`, `ai-for-education`) as keywords.**
 
 Topic validation rules:
-- `primary_topic` and every entry in `topics` MUST be one of the 5 exact topic IDs above.
+- `primary_topic` and every entry in `topics` MUST be one of the 6 exact topic IDs above.
 - `primary_topic` MUST NOT appear in `topics`.
 - keyword IDs are never valid topic values.
 

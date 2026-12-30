@@ -64,9 +64,16 @@ The system SHALL validate topics and keywords against app-local catalog files.
 - **THEN** every keyword must match an id in `data/keywords.json`
 - **AND** topic ids are not accepted as keywords
 
+#### Scenario: Keyword alias auto-resolution
+
+- **GIVEN** auto-resolve sees a keyword matching an alias or label in `data/keywords.json`
+- **WHEN** it processes content
+- **THEN** it replaces the keyword with the canonical keyword id
+- **AND** no keyword proposal is appended
+
 #### Scenario: Unknown keyword auto-resolution
 
-- **GIVEN** auto-resolve sees an unknown keyword
+- **GIVEN** auto-resolve sees a keyword that matches no id, alias, or label
 - **WHEN** it processes content
 - **THEN** it maps the unknown keyword to the fallback `governance-framework`
 - **AND** appends a proposal to `data/keyword_proposals.jsonl` unless already present
