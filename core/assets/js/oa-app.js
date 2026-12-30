@@ -1697,7 +1697,8 @@
         scopedQuery = scopedQuery.eq("source_type", filters.termValue);
       }
       if (canonicalKeywordFilter) {
-        scopedQuery = scopedQuery.contains("keywords", [canonicalKeywordFilter]);
+        // Pass JSON text so the client uses JSONB containment for this column.
+        scopedQuery = scopedQuery.contains("keywords", JSON.stringify([canonicalKeywordFilter]));
       }
       if (favoritesOnly) {
         scopedQuery = scopedQuery.in("slug", favoriteList);

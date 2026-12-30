@@ -64,6 +64,7 @@ The system SHALL expose dynamic keyword and source-type catalogs from article ro
 - **THEN** the page lists keywords with article counts
 - **AND** keyword aliases are canonicalized through `data/keywords.json`
 - **AND** clicking a keyword opens `/items/?term_type=keywords&term_value=<keyword>`
+- **AND** the list shows articles in the active language whose keywords include the selected canonical ID
 
 #### Scenario: Type catalog
 
