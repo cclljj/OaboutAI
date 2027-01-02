@@ -91,8 +91,23 @@ def append_proposals(unknown_terms: set[str]) -> int:
     return len(to_append)
 
 
+def normalize_keyword_token(value: object) -> str:
+    return re.sub(r"\s+", " ", str(value or "").strip().lower())
+
+
+def build_keyword_alias_map(catalog: list[dict]) -> dict[str, str]:
+    """Map ids, aliases and localized labels to canonical ids (ids always win)."""
+    alias_map = {normalize_keyword_token(entry["id"]): entry["id"] for entry in catalog}
+    for entry in catalog:
+        for alias in [*entry.get("aliases", []), *entry.get("label", {}).values()]:
+            alias_map.setdefault(normalize_keyword_token(alias), entry["id"])
+    return alias_map
+
+
 def main() -> int:
-    keyword_ids = {entry["id"] for entry in json.loads(KEYWORDS_FILE.read_text(encoding="utf-8"))}
+    catalog = json.loads(KEYWORDS_FILE.read_text(encoding="utf-8"))
+    keyword_ids = {entry["id"] for entry in catalog}
+    alias_map = build_keyword_alias_map(catalog)
     if FALLBACK_KEYWORD not in keyword_ids:
         raise SystemExit(f"Fallback keyword `{FALLBACK_KEYWORD}` is missing in data/keywords.json")
 
@@ -121,9 +136,8 @@ def main() -> int:
                 kw = str(raw_kw).strip()
                 if not kw:
                     continue
-                if kw in keyword_ids:
-                    mapped = kw
-                else:
+                mapped = alias_map.get(normalize_keyword_token(kw))
+                if mapped is None:
                     unknown_terms.add(kw)
                     mapped = FALLBACK_KEYWORD
                 if mapped not in seen:

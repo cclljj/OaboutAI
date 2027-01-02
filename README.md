@@ -38,13 +38,14 @@ Production: [https://oaboutai.vercel.app/](https://oaboutai.vercel.app/)
 
 ## Current Top-level Topics
 
-Current count: `5`
+Current count: `6`
 
 - AI Policy（AI 政策）
 - AI Governance（AI 治理）
 - AI Safety（AI 安全）
 - Agentic AI（代理式 AI）
 - Physical AI（物理 AI）
+- AI for Education（AI 與教育）
 
 ## Local Development
 
@@ -103,6 +104,7 @@ Topic IDs must be exact and only from:
 - `ai-safety`
 - `agentic-ai`
 - `physical-ai`
+- `ai-for-education`
 
 Keyword IDs source of truth:
 - `apps/oaboutai/data/keywords.json`
@@ -110,6 +112,8 @@ Keyword IDs source of truth:
 Preferred official keyword IDs:
 - `regulation`, `risk-management`, `model-evaluation`, `red-teaming`, `incident-reporting`
 - `audit`, `standards`, `safety-cases`, `governance-framework`, `public-consultation`, `sovereign-ai`
+- `cybersecurity`, `labor-market`, `human-oversight`, `transparency`, `export-controls`, `data-governance`
+- `k12-education`, `higher-education`, `education-policy`, `ai-education-tools`, `child-safety`, `ai-literacy`
 
 Validation rules:
 - `primary_topic` must not appear in `topics`.

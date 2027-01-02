@@ -66,4 +66,6 @@ Digest detail pages load pinned DOMPurify only on the digest route. `core/assets
 
 Search is client-side over rows fetched for the active language. Large article sets may require future server-side search, but the current behavior is browser filtering.
 
+The keyword and source-type catalogs count articles across the active language by reading only the slug and term field. Each batch resumes after the last slug, which is unique within a language. Counts are displayed after all batches succeed.
+
 Keyword aliases are normalized by the browser catalog, while canonical JSONB containment and pagination are pushed into Supabase. Type, topic, favorite, and month filters are also pushed into Supabase where possible.

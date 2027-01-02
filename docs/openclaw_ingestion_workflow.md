@@ -99,7 +99,7 @@ Operational reference:
 
 - keyword IDs must come from `apps/<app-id>/data/keywords.json`
 - topic IDs must come from `apps/<app-id>/data/topics.json`
-- current top-level topic IDs (5): `ai-policy`, `ai-governance`, `ai-safety`, `agentic-ai`, `physical-ai`
+- current top-level topic IDs (6): `ai-policy`, `ai-governance`, `ai-safety`, `agentic-ai`, `physical-ai`, `ai-for-education`
 - `primary_topic` must not appear in `topics`
 - keyword IDs are not valid topic IDs
 - keep EN + zh-tw parity for the same slug in data pipelines

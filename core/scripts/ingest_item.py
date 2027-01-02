@@ -56,6 +56,11 @@ TOPIC_BY_KEYWORD = {
     "red-teaming": "ai-safety",
     "safety-cases": "ai-safety",
     "standards": "ai-safety",
+    "k12-education": "ai-for-education",
+    "higher-education": "ai-for-education",
+    "education-policy": "ai-for-education",
+    "ai-education-tools": "ai-for-education",
+    "child-safety": "ai-safety",
 }
 
 

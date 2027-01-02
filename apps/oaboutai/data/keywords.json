@@ -100,7 +100,6 @@
       "deskilling",
       "workforce-development",
       "ai-skills",
-      "ai-literacy",
       "labor-market-impact",
       "ai-workforce-impact",
       "ai-workforce",
@@ -150,5 +149,35 @@
       "data-residency",
       "data-sovereignty-enterprise"
     ]
+  },
+  {
+    "id": "k12-education",
+    "label": { "en": "K-12 Education", "zh-tw": "中小學教育" },
+    "aliases": ["k12", "k-12", "k-12-education", "school-policy"]
+  },
+  {
+    "id": "higher-education",
+    "label": { "en": "Higher Education", "zh-tw": "高等教育" },
+    "aliases": ["higher-ed", "universities"]
+  },
+  {
+    "id": "education-policy",
+    "label": { "en": "Education Policy", "zh-tw": "教育政策" },
+    "aliases": ["ai-education-policy"]
+  },
+  {
+    "id": "ai-education-tools",
+    "label": { "en": "AI Education Tools", "zh-tw": "AI 教育工具" },
+    "aliases": ["edtech", "education-technology", "ai-tutoring", "ai-tutor"]
+  },
+  {
+    "id": "child-safety",
+    "label": { "en": "Child Safety", "zh-tw": "兒少安全" },
+    "aliases": ["children", "child-online-safety", "children-online-safety", "youth-safety", "children-privacy"]
+  },
+  {
+    "id": "ai-literacy",
+    "label": { "en": "AI Literacy", "zh-tw": "AI 素養" },
+    "aliases": ["ai-fluency"]
   }
 ]
